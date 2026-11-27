@@ -15,6 +15,10 @@
 .checks{list-style:none;margin:2rem 0 0;padding:0}
 .checks li{display:flex;align-items:flex-start;gap:.85rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
 .box{flex:none;width:1.25rem;height:1.25rem;margin-top:.2rem;border:1px solid var(--muted);border-radius:3px;display:grid;place-items:center;font:700 .8rem var(--mono);color:var(--bg)}
+.body{flex:1;min-width:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.pc{flex:none;font:500 .85rem var(--mono);color:var(--muted)}
+.checks .pbar{height:6px;margin-top:.6rem}
 .checks li.done .box{background:var(--accent);border-color:var(--accent)}
 .checks li.done .txt{color:var(--muted);text-decoration:line-through}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -45,30 +49,43 @@
 
 <script>
 // EDIT THIS LIST to update the page.
-// Change done:false to done:true to tick an item off. The progress bar works itself out.
+// p is how far through each one you are, from 0 to 100. At 100 it gets ticked off.
+// The overall bar at the top is the average of all of them.
 var roadmap=[
-  {t:'Network+',done:false},
-  {t:'Security+',done:false},
-  {t:'AZ-900',done:false},
-  {t:'Junior Penetration Tester (PT1) from TryHackMe',done:false}
+  {t:'Network+',p:0},
+  {t:'Security+',p:0},
+  {t:'AZ-900',p:0},
+  {t:'Junior Penetration Tester (PT1) from TryHackMe',p:0}
 ];
 
 (function(){
-  var ul=document.getElementById('list'),done=0;
+  var ul=document.getElementById('list'),sum=0,done=0,fills=[];
   roadmap.forEach(function(it){
-    if(it.done)done++;
-    var li=document.createElement('li');if(it.done)li.className='done';
-    var tick=document.createElement('span');tick.className='box';tick.setAttribute('aria-hidden','true');tick.textContent=it.done?'✓':'';
-    var s=document.createElement('span');s.className='sr';s.textContent=it.done?'Done: ':'To do: ';
+    var p=Math.max(0,Math.min(100,Number(it.p)||0));
+    sum+=p;
+    var isDone=p>=100;
+    if(isDone)done++;
+    var li=document.createElement('li');if(isDone)li.className='done';
+    var tick=document.createElement('span');tick.className='box';tick.setAttribute('aria-hidden','true');tick.textContent=isDone?'✓':'';
+    var body=document.createElement('div');body.className='body';
+    var row=document.createElement('div');row.className='row';
     var t=document.createElement('span');t.className='txt';t.textContent=it.t;
-    li.appendChild(tick);li.appendChild(s);li.appendChild(t);ul.appendChild(li);
+    var pc=document.createElement('span');pc.className='pc';pc.textContent=p+'%';
+    row.appendChild(t);row.appendChild(pc);
+    var bar=document.createElement('div');bar.className='pbar';
+    bar.setAttribute('role','progressbar');bar.setAttribute('aria-label',it.t);
+    bar.setAttribute('aria-valuemin','0');bar.setAttribute('aria-valuemax','100');bar.setAttribute('aria-valuenow',String(p));
+    var f=document.createElement('span');f.setAttribute('data-w',String(p));bar.appendChild(f);fills.push(f);
+    body.appendChild(row);body.appendChild(bar);
+    li.appendChild(tick);li.appendChild(body);ul.appendChild(li);
   });
-  var total=roadmap.length,p=total?Math.round(done/total*100):0;
+  var total=roadmap.length,avg=total?Math.round(sum/total):0;
   document.getElementById('stat').textContent=done+' of '+total+' done';
-  document.getElementById('pct').textContent=p+'%';
-  var ob=document.getElementById('overallBar'),fill=ob.firstElementChild;
-  ob.setAttribute('aria-valuenow',String(p));
-  setTimeout(function(){fill.style.width=p+'%';},60);
+  document.getElementById('pct').textContent=avg+'%';
+  var ob=document.getElementById('overallBar'),of=ob.firstElementChild;
+  ob.setAttribute('aria-valuenow',String(avg));
+  of.setAttribute('data-w',String(avg));fills.push(of);
+  setTimeout(function(){fills.forEach(function(x){x.style.width=x.getAttribute('data-w')+'%';});},60);
 })();
 </script>
 </body>
