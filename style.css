@@ -61,3 +61,15 @@ footer{padding:2rem 1.25rem;text-align:center;color:var(--muted);font:400 .8rem 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.term .caret{animation:none}}
 nav a[aria-current="page"]{color:var(--text)}
 section.first{border-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem}
+.card{aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;padding:1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--text);text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.card .glyph{font:600 1.7rem/1 var(--mono);color:var(--accent)}
+.card h3{margin:0 0 .35rem;font:500 1rem var(--mono)}
+.card p{margin:0;font-size:.85rem;line-height:1.45;color:var(--muted)}
+.card .go{font:500 .8rem var(--mono);color:var(--accent)}
+.back{display:inline-block;margin-top:1.75rem;font:500 .85rem var(--mono);text-decoration:none}
+.proj h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:1.5rem 0 1rem}
+.proj .tags{margin-bottom:2.5rem}
+.proj section{padding:2rem 0}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover,.card:focus-visible{transform:none}}
