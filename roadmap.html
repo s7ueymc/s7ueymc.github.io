@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roadmap | Stuey</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.overall{margin:1.75rem 0 0}
+.stat{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.6rem;font:500 .9rem var(--mono);color:var(--muted)}
+.stat strong{font-size:1.6rem;color:var(--accent)}
+.pbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.pbar span{display:block;height:100%;width:0;background:var(--accent);border-radius:5px;transition:width .7s ease}
+.checks{list-style:none;margin:2rem 0 0;padding:0}
+.checks li{display:flex;align-items:flex-start;gap:.85rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.box{flex:none;width:1.25rem;height:1.25rem;margin-top:.2rem;border:1px solid var(--muted);border-radius:3px;display:grid;place-items:center;font:700 .8rem var(--mono);color:var(--bg)}
+.checks li.done .box{background:var(--accent);border-color:var(--accent)}
+.checks li.done .txt{color:var(--muted);text-decoration:line-through}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.pbar span{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Main">
+    <a class="me" href="index.html">Stuey</a>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="roadmap.html" aria-current="page">Roadmap</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+
+  <section class="first" id="roadmap">
+    <h2><span>~/</span>roadmap</h2>
+    <p>The certifications I’m working towards. Ticked items are done.</p>
+    <div class="overall">
+      <div class="stat"><span id="stat"></span><strong id="pct"></strong></div>
+      <div class="pbar" id="overallBar" role="progressbar" aria-label="Overall roadmap progress" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+    </div>
+    <ul class="checks" id="list"></ul>
+  </section>
+</main>
+<footer>Vibe Coded by Stuey (and Claude)</footer>
+
+<script>
+// EDIT THIS LIST to update the page.
+// Change done:false to done:true to tick an item off. The progress bar works itself out.
+var roadmap=[
+  {t:'Network+',done:false},
+  {t:'Security+',done:false},
+  {t:'AZ-900',done:false},
+  {t:'Junior Penetration Tester (PT1) from TryHackMe',done:false}
+];
+
+(function(){
+  var ul=document.getElementById('list'),done=0;
+  roadmap.forEach(function(it){
+    if(it.done)done++;
+    var li=document.createElement('li');if(it.done)li.className='done';
+    var tick=document.createElement('span');tick.className='box';tick.setAttribute('aria-hidden','true');tick.textContent=it.done?'✓':'';
+    var s=document.createElement('span');s.className='sr';s.textContent=it.done?'Done: ':'To do: ';
+    var t=document.createElement('span');t.className='txt';t.textContent=it.t;
+    li.appendChild(tick);li.appendChild(s);li.appendChild(t);ul.appendChild(li);
+  });
+  var total=roadmap.length,p=total?Math.round(done/total*100):0;
+  document.getElementById('stat').textContent=done+' of '+total+' done';
+  document.getElementById('pct').textContent=p+'%';
+  var ob=document.getElementById('overallBar'),fill=ob.firstElementChild;
+  ob.setAttribute('aria-valuenow',String(p));
+  setTimeout(function(){fill.style.width=p+'%';},60);
+})();
+</script>
+</body>
+</html>
