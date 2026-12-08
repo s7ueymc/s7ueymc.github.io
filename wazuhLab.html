@@ -6,6 +6,9 @@
 <title>Wazuh SIEM home lab | Stuey</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+.lab-shot{margin:1.5rem 0 2rem}.lab-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.lab-shot figcaption{margin-top:.6rem;color:var(--muted);font-size:.85rem}.lab-shot a{display:block}
+</style>
 </head>
 <body>
 <main>
@@ -25,6 +28,7 @@
     <section>
       <h2>Overview</h2>
       <p>I built a personal SIEM environment to gain practical experience in security monitoring, Windows event log analysis and file integrity monitoring. The aim was to understand how endpoint activity is collected and turned into security alerts.</p>
+      <figure class="lab-shot"><a href="images/wazuh-overview.png" target="_blank" rel="noopener"><img src="images/wazuh-overview.png" alt="Wazuh overview with one active agent and alert severity counts" loading="lazy"></a><figcaption>Dashboard overview: one active agent and 761 alerts in the displayed 24-hour window. (Click to enlarge.)</figcaption></figure>
     </section>
     <section>
       <h2>Lab architecture</h2>
@@ -49,6 +53,7 @@
         <li>Configured real-time file integrity monitoring for the Downloads folder.</li>
         <li>Verified Windows Security event collection and logon auditing.</li>
       </ul>
+      <figure class="lab-shot"><a href="images/wazuh-agent.png" target="_blank" rel="noopener"><img src="images/wazuh-agent.png" alt="Active MyPC Windows 11 agent running Wazuh 4.12.0" loading="lazy"></a><figcaption>Connected Windows endpoint: agent 002, active, Wazuh v4.12.0. (Click to enlarge.)</figcaption></figure>
     </section>
     <section>
       <h2>Testing and results</h2>
@@ -60,8 +65,12 @@
       </tbody></table></div>
       <h3>File integrity monitoring</h3>
       <p>Creating test files in Downloads generated file creation alerts, confirming that real-time monitoring was working.</p>
+      <figure class="lab-shot"><a href="images/wazuh-fim.png" target="_blank" rel="noopener"><img src="images/wazuh-fim.png" alt="File creation alert showing real-time monitoring" loading="lazy"></a><figcaption>File integrity monitoring: a test file added to Downloads was detected in real time. (Click to enlarge.)</figcaption></figure>
       <h3>Windows authentication monitoring</h3>
-      <p>Successful logons appeared in the dashboard. To test failed authentication, I created a temporary local account and attempted authentication to a local Windows network share using an incorrect password. Windows recorded Event ID 4625 and Wazuh generated rule 60122. I removed the temporary account after testing.</p>
+      <p>Successful logons appeared in the dashboard.</p>
+      <figure class="lab-shot"><a href="images/wazuh-logon-success.png" target="_blank" rel="noopener"><img src="images/wazuh-logon-success.png" alt="Threat Hunting results for Windows event 4624" loading="lazy"></a><figcaption>Successful authentication: 15 matching alerts for Windows Event ID 4624. (Click to enlarge.)</figcaption></figure>
+      <p> To test failed authentication, I created a temporary local account and attempted authentication to a local Windows network share using an incorrect password. Windows recorded Event ID 4625 and Wazuh generated rule 60122. I removed the temporary account after testing.</p>
+      <figure class="lab-shot"><a href="images/wazuh-logon-failure.png" target="_blank" rel="noopener"><img src="images/wazuh-logon-failure.png" alt="Failed logon alert with rule 60122 and level 5" loading="lazy"></a><figcaption>Controlled failed authentication: Event ID 4625, Wazuh rule 60122, level 5. (Click to enlarge.)</figcaption></figure>
     </section>
     <section>
       <h2>Troubleshooting and lessons learned</h2>
